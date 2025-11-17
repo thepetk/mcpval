@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+# Others
+.resources/
+
 # Distribution / packaging
 .Python
 build/
