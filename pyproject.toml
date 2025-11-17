@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcpval"
+version = "0.1.0"
+description = "Validate LLM tool calls against MCP schemas with ease"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "AGPL-3.0" }
+authors = [{ name = "Theofanis Petkos", email = "thepetk@gmail.com" }]
+keywords = [
+    "mcp",
+    "validation",
+    "llm",
+    "tool-calling",
+    "json-schema",
+    "model-context-protocol",
+]
+dependencies = [
+    "jsonschema>=4.25.1",
+    "pydantic>=2.12.0",
+    "typing-extensions>=4.15.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8.0", "pytest>=7.4.0", "pre-commit>=3.5.0"]
+
+
+[project.urls]
+Homepage = "https://github.com/thepetk/mcpval"
+Documentation = "https://github.com/thepetk/mcpval#readme"
+Repository = "https://github.com/thepetk/mcpval"
+Issues = "https://github.com/thepetk/mcpval/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcpval"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
+
+[tool.coverage.paths]
+source = ["src", "*/site-packages"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ty.src]
+include = ["src"]
