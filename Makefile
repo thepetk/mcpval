@@ -8,8 +8,8 @@ install: ## Installs rhdh-plugin-gitops-updater
 
 .PHONY: ruff
 ruff: ## Run ruff for formatting and linting
-	uv run ruff check --fix
-	uv run ruff format
+	uvx ruff check --fix
+	uvx ruff format
 
 .PHONY: ty
 ty: ## Run type check with ty
