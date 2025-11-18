@@ -7,7 +7,7 @@ name = "mcpval"
 version = "0.1.0"
 description = "Validate LLM tool calls against MCP schemas with ease"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 license = { text = "AGPL-3.0" }
 authors = [{ name = "Theofanis Petkos", email = "thepetk@gmail.com" }]
 keywords = [
